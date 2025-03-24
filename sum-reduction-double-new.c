@@ -1,5 +1,5 @@
 // Simple sum reduction example.
-// Compile with: gcc -O2 -Wall -pthread sum-reduction-double2.c -o sum-reduction-double2 -DN=10000000
+// Compile with: gcc -O2 -Wall -pthread sum-reduction-double-new.c -o sum-reduction-double-new -DN=10000000
 
 #include <stdio.h>
 #include <stdlib.h>

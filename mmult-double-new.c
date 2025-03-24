@@ -1,5 +1,5 @@
 // this is the plain version of dot product of two NxN matrices of doubles
-// compile with:  gcc -Wall -O2 mmult-double.c -o mmult-double -DN=1000
+// compile with:  gcc -Wall -O2 mmult-double-new.c -o mmult-double-new -DN=1000
 
 // gcc -O2 -Wall -pthread blocksize-demo.c -o blocksize-demo -DN=100 -DTHREADS=10
 
