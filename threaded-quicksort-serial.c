@@ -20,13 +20,11 @@ void get_walltime(double *wct)
     *wct = (double)(tp.tv_sec + tp.tv_usec / 1000000.0);
 }
 
-/*************  ✨ Codeium Command ⭐  *************/
 /**
  * Insertion sort algorithm
  * @param a array of double
  * @param n array size
  */
-/******  f136ee7f-11ef-4a8b-b1ae-96b1ef5b7ad1  *******/
 void inssort(double *a, int n)
 {
     int i, j;
