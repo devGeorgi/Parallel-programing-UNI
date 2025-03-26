@@ -15,9 +15,31 @@ int main() {
   
   #pragma omp parallel
   {
-    printf("Hello world!\n");
+    printf("Hello world!, I am thread %d of %d\n",
+           omp_get_thread_num()+1, omp_get_num_threads());
   
   } // NOTE: implicit barrier sync here
-
+  omp_set_num_threads(4);
+  printf("NEXT SET OF THREADS\n");
+  #pragma omp parallel
+  {
+    printf("Hello world!, I am thread %d of %d\n",
+           omp_get_thread_num()+1, omp_get_num_threads());
+  
+  } // NOTE: implicit barrier sync here
+    omp_set_num_threads(2);
+    printf("NEXT SET OF THREADS\n");
+    #pragma omp parallel
+    {
+        printf("Hello world!, I am thread %d of %d\n",
+                 omp_get_thread_num()+1, omp_get_num_threads());
+    }
+    omp_set_num_threads(1);
+    printf("NEXT SET OF THREADS\n");
+    #pragma omp parallel
+    {
+        printf("Hello world!, I am thread %d of %d\n",
+                 omp_get_thread_num()+1, omp_get_num_threads());
+    }
   return 0;
 }
