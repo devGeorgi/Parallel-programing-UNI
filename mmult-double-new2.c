@@ -1,10 +1,13 @@
 // this is the plain version of dot product of two NxN matrices of doubles
 // compile with:  gcc -Wall -O2 mmult-double.c -o mmult-double -DN=1000
 
+
 #include <stdio.h>
 #include <stdlib.h>
+
 #include <sys/time.h>
-#include <omp.h> // Add OpenMP header
+
+
 
 void get_walltime(double *wct) {
   struct timeval tp;
@@ -12,9 +15,9 @@ void get_walltime(double *wct) {
   *wct = (double)(tp.tv_sec+tp.tv_usec/1000000.0);
 }
 
+
 int main() {
 double ts,te;
-omp_set_num_threads(4); // Set fixed number of threads
 
 double *a,*b,*c;	// matrices A,B,C C=AxB, B is transposed
 
@@ -45,16 +48,20 @@ double *a,*b,*c;	// matrices A,B,C C=AxB, B is transposed
   // get starting time (double, seconds) 
   get_walltime(&ts);
 
-  #pragma omp parallel for collapse(2) schedule(static)
+  #pragma omp parallel for 
   // load, matrix multiplication
   for (int i=0;i<N;i++) {	// for all rows of A,C
+  
     for (int j=0;j<N;j++) {	// for all "columns" (rows) of B
+    
       double sum = 0.0;
       for (int k=0;k<N;k++) {	// for each element of selected A row and B "column"
         sum += a[i*N+k]*b[j*N+k];	// a[i,k]*b[j,k]  note: B is transposed, originally b[k,j]
       }
       c[i*N+j] = sum;	// c[i,j]
+    
     }
+  
   }
 
   // get ending time
