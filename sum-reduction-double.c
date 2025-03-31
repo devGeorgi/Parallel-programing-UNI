@@ -1,4 +1,4 @@
-// Simple sum reduction example.
+// Simple sum-reduction example.
 // Compile with: gcc -O2 -Wall sum-reduction-double.c -o sum-reduction-double -DN=10000000
 
 #include <stdio.h>
@@ -33,6 +33,7 @@ double *a;
   
   // reduce array to sum
   double sum = 0;
+  #pragma omp parallel for reduction(+:sum) // OpenMP parallel reduction
   for (int i=0;i<N;i++) {
     sum += a[i];
   }
