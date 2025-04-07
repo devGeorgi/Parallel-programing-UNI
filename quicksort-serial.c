@@ -1,5 +1,6 @@
 // Serial quicksort implementation
-// compile with: gcc -O2 -Wall quicksort-serial.c -o quicksort-serial -DN=10000000
+// compile with: 
+// gcc -O2 -Wall -fopenmp quicksort-serial.c -o quicksort-serial -DN=10000000 && ./quicksort-serial
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -73,7 +74,9 @@ int i;
   i = partition(a,n);
    
   // recursively sort halves
+  #pragma omp task
   quicksort(a,i);
+  #pragma omp task
   quicksort(a+i,n-i);
   
 }
@@ -100,7 +103,13 @@ int i;
   get_walltime(&ts);
 
   // sort array
-  inssort(a,N);
+  #pragma omp parallel
+  {
+    #pragma omp single nowait
+    {
+      quicksort(a,N);
+    }
+  }
   
   // get ending time
   get_walltime(&te);
